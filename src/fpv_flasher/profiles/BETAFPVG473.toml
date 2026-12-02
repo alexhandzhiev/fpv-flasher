@@ -1,0 +1,11 @@
+# Example profile. Keyed by the board name the flight controller reports.
+board = "BETAFPVG473"
+name = "BETAFPV G473 (seen in Meteor75 Pro II)"
+
+notes = [
+    "Meteor75 Pro II: a BETAFPVG473 build worked in our test.",
+]
+
+[[warnings]]
+firmware_target = "BETAFPVG473_V3"
+text = "In our Meteor75 Pro II test, a BETAFPVG473_V3 build booted but showed gyro/config problems. Check the gyro carefully after flashing."

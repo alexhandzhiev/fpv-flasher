@@ -1,0 +1,59 @@
+# Publishing a GitHub release (tag v<version>, the version in pyproject.toml) uploads the
+# package to PyPI and attaches the .deb to the release.
+#
+# PyPI needs one setup step, once: on pypi.org add a "trusted publisher" for this
+# repository, workflow "release.yml", environment "pypi". No password or token is stored here.
+name: release
+on:
+  release:
+    types: [published]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: The tag must be the version in pyproject.toml
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"$/\1/p' pyproject.toml)
+          test "v$version" = "$GITHUB_REF_NAME"
+      - run: pip install -e '.[dev]' build twine
+      - run: python -m pytest -q
+      - run: python -m build
+      - run: python -m twine check dist/*.whl dist/*.tar.gz
+      - run: tools/build-deb.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  pypi:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - run: mkdir deb && mv dist/*.deb deb/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+
+  deb:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - run: gh release upload "$GITHUB_REF_NAME" dist/*.deb --repo "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}

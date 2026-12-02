@@ -1,0 +1,9 @@
+# Example profile. Keyed by the board name the flight controller reports.
+# Profiles only add human-facing notes; they never change how flashing works.
+board = "BETAFPVG473_V3"
+name = "BETAFPV G473 V3 (seen in Pavo 20 Pro II and Meteor75 Pro II)"
+
+notes = [
+    "Pavo 20 Pro II: Betaflight 2026.6.2 flashed and worked in our test.",
+    "Meteor75 Pro II: in our test a BETAFPVG473_V3 build booted but showed gyro/config problems, while a BETAFPVG473 build worked. This is one observation, not a compatibility guarantee.",
+]

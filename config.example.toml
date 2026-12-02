@@ -1,0 +1,13 @@
+# Copy to ~/.config/fpv-flasher/config.toml and change what you need.
+# Every line is optional. Numbers go without quotes; a wrong value is refused at start. There are no device settings: those are detected.
+
+# dfu_util = "/usr/local/bin/dfu-util"   # default: found on PATH
+
+# msp_timeout = 1.5          # seconds to wait for one reply from the flight controller
+# cli_timeout = 30.0         # seconds for one command-line command (dump can be slow)
+# dfu_appear_timeout = 20.0  # seconds to wait for DFU mode after the restart request
+# dfu_settle_timeout = 3.0  # seconds a device new in DFU mode gets before an access failure counts
+# reconnect_timeout = 30.0   # seconds to wait for the flight controller after flashing
+# stall_timeout = 90.0       # seconds without progress before a transfer counts as stalled
+# interrupt_window = 5.0     # seconds in which a second Ctrl-C stops a running transfer
+# min_free_bytes = 20971520  # free disk space required before a flash
